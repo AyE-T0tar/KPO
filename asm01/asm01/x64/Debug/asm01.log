@@ -1,0 +1,41 @@
+﻿Сборка начата 26.11.2025 12:32:34.
+Уровень детализации журнала: Normal.     1>Проект "E:\Учеба\2 Год\КПО\asm01\asm01\asm01.vcxproj" в узле 2 (целевые объекты Rebuild).
+     1>_PrepareForClean:
+         Файл "x64\Debug\asm01.tlog\asm01.lastbuildstate" удаляется.
+       PrepareForBuild:
+         Структурированный вывод включен. Форматирование диагностики компилятора будет отражать иерархию ошибок. Подробнее см. https://aka.ms/cpp/structured-output.
+       InitializeBuildStatus:
+         Обращение к "x64\Debug\asm01.tlog\unsuccessfulbuild".
+       _MASM:
+         Assembling asm01.asm...
+         cmd.exe /C "C:\Users\user\AppData\Local\Temp\tmp13e57d445ee2419d80327d1957090f01.cmd"
+         ml64.exe /c /nologo /Zi /Fo"x64\Debug\asm01.obj" /W3 /errorReport:prompt  /Taasm01.asm
+     1>asm01.asm(1): error A2008: syntax error : .
+     1>asm01.asm(2): error A2008: syntax error : .
+     1>asm01.asm(8): error A2008: syntax error : .
+     1>asm01.asm(23): error A2070: invalid instruction operands
+     1>asm01.asm(24): error A2070: invalid instruction operands
+     1>asm01.asm(25): error A2070: invalid instruction operands
+     1>asm01.asm(32): error A2008: syntax error : main
+     1>asm01.asm(32): error A2088: END directive required at end of file
+     1>D:\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\BuildCustomizations\masm.targets(70,5): error MSB3721: выход из команды "ml64.exe /c /nologo /Zi /Fo"x64\Debug\asm01.obj" /W3 /errorReport:prompt  /Taasm01.asm" с кодом "1".
+     1>Сборка проекта "E:\Учеба\2 Год\КПО\asm01\asm01\asm01.vcxproj" завершена (целевые объекты Rebuild) с ошибкой.
+
+Ошибка сборки.
+
+       "E:\Учеба\2 Год\КПО\asm01\asm01\asm01.vcxproj" (целевой объект Rebuild ) (1) ->
+       (Целевой объект _MASM) -> 
+         asm01.asm(1): error A2008: syntax error : .
+         asm01.asm(2): error A2008: syntax error : .
+         asm01.asm(8): error A2008: syntax error : .
+         asm01.asm(23): error A2070: invalid instruction operands
+         asm01.asm(24): error A2070: invalid instruction operands
+         asm01.asm(25): error A2070: invalid instruction operands
+         asm01.asm(32): error A2008: syntax error : main
+         asm01.asm(32): error A2088: END directive required at end of file
+         D:\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\BuildCustomizations\masm.targets(70,5): error MSB3721: выход из команды "ml64.exe /c /nologo /Zi /Fo"x64\Debug\asm01.obj" /W3 /errorReport:prompt  /Taasm01.asm" с кодом "1".
+
+    Предупреждений: 0
+    Ошибок: 9
+
+Прошло времени 00:00:00.29

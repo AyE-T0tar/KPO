@@ -1,0 +1,96 @@
+Microsoft (R) Macro Assembler Version 14.41.34120.0	    11/29/25 12:16:03
+asm02.asm						     Page 1 - 1
+
+
+				.586
+				.model flat, stdcall
+				includelib kernel32.lib 
+				includelib user32.lib
+
+				ExitProcess proto :dword
+				MessageBoxA proto :dword, :dword, :dword, :dword
+
+				.STACK 4096 
+
+ 00000000			.CONST ;сегмент констант
+
+ 00000000			.data
+ 00000000 D0 E5 E7 F3 EB	    output db 'Результат сложения = 0',0
+	   FC F2 E0 F2 20
+	   F1 EB EE E6 E5
+	   ED E8 FF 20 3D
+	   20 30 00
+ 00000017 61 73 6D 30 32	    caption db 'asm02 - Результат',0
+	   20 2D 20 D0 E5
+	   E7 F3 EB FC F2
+	   E0 F2 00
+
+ 00000000			.code
+ 00000000			main PROC 
+ 00000000			START:
+				    ; Сложение 3 + 4 = 7
+ 00000000  B8 00000003		    mov eax, 3
+ 00000005  83 C0 04		    add eax, 4
+				    
+				    ; Преобразуем результат в символ
+ 00000008  04 30		    add al, '0'
+ 0000000A  A2 00000015 R	    mov [output + 21], al
+				    
+				    
+ 0000000F  6A 00		    push 0                  ; MB_OK
+ 00000011  68 00000017 R	    push offset caption     ; Заголовок окна
+ 00000016  68 00000000 R	    push offset output      ; Текст сообщения
+ 0000001B  6A 00		    push 0                  ; hWnd (NULL - нет родительского окна)
+ 0000001D  E8 00000000 E	    call MessageBoxA
+				    
+ 00000022  6A FF		    push -1
+ 00000024  E8 00000000 E	    call ExitProcess
+
+ 00000029			main ENDP 
+
+				end main 
+Microsoft (R) Macro Assembler Version 14.41.34120.0	    11/29/25 12:16:03
+asm02.asm						     Symbols 2 - 1
+
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+CONST  . . . . . . . . . . . . .	32 Bit	 00000000 Para	  Public  'CONST'	 ReadOnly
+FLAT . . . . . . . . . . . . . .	GROUP
+STACK  . . . . . . . . . . . . .	32 Bit	 00001000 Para	  Stack	  'STACK'	 
+_DATA  . . . . . . . . . . . . .	32 Bit	 00000029 Para	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 00000029 Para	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+ExitProcess  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+MessageBoxA  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+main . . . . . . . . . . . . . .	P Near	 00000000 _TEXT	Length= 00000029 Public STDCALL
+  START  . . . . . . . . . . . .	L Near	 00000000 _TEXT	
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000003h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+caption  . . . . . . . . . . . .	Byte	 00000017 _DATA	
+output . . . . . . . . . . . . .	Byte	 00000000 _DATA	
+
+	   0 Warnings
+	   0 Errors
